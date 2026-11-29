@@ -270,6 +270,14 @@ Core vertical slice is coded end-to-end (login → text input → demo extractio
 - Vercel added `.env*` to `.gitignore`; no environment values were committed.
 - Exact next step: host the API and dependencies separately before attempting full live E2E.
 
+### 2026-11-29 — Vercel registration and Admin-login UX fix
+- Root cause of the screenshot's `Request failed`: the Vercel deployment is frontend-only, so `/api/auth/register` returns no backend response. Local Docker registration remains the working full-stack path.
+- Added a visible `Admin login` link in the navigation and a homepage Administrator login action for `/admin-login`.
+- Added optional `VITE_API_ORIGIN` support so a future hosted API can be connected without changing source code; local same-origin behavior remains the default.
+- Improved API errors to explain when the frontend deployment is not connected to a backend.
+- Verified: `npm run check` passed; `npm run build` passed; Vitest 9/9 passed; newest Vercel frontend deployment was ready and the requested alias returned the updated AshaVaani HTML.
+- Exact next step: use `http://localhost:4000` for registration/Admin/voice until the API and dependencies are hosted, then set Vercel `VITE_API_ORIGIN` to the hosted HTTPS API origin.
+
 ### 2026-11-29 — Professional end-to-end guide and PDF
 - Created the detailed source guide `docs/ASHAVAANI_END_TO_END_GUIDE.md` covering the product story, complete feature inventory, architecture, worker/admin journeys, API surface, security, local runbook, GitHub/Vercel URLs, verification evidence, limitations, release decision, and judge-ready demo script.
 - Created the professionally themed HTML/PDF guide: `docs/ASHAVAANI_END_TO_END_GUIDE.html` and `docs/ASHAVAANI_END_TO_END_GUIDE.pdf`.

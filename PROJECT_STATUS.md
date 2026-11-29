@@ -310,6 +310,14 @@ Verification output: both files were created successfully; sizes were 1,333 byte
 - Vercel CLI returned the AshaVaani homepage HTML through the protected deployment. Deployment Protection requires the user's Vercel session; this remains a frontend-only deployment without `/api/*`.
 - `.env*` was added to `.gitignore` by Vercel setup; no environment values were committed.
 
+## Vercel registration/Admin UX fix — 2026-11-29
+
+- Root cause: the Vercel site is frontend-only; `/api/auth/register` has no hosted backend, producing the screenshot's generic request error.
+- Added visible `Admin login` navigation and homepage action pointing to `/admin-login`.
+- Added optional `VITE_API_ORIGIN` configuration for a future hosted API and a clearer error when no API is connected.
+- Verification: `npm run check` passed, `npm run build` passed, Vitest passed 9/9, and the newest Vercel deployment returned updated AshaVaani HTML through authenticated CLI verification.
+- Current use: registration, Admin login, voice, database, and AI work at `http://localhost:4000`; Vercel remains frontend-only until the API/services are hosted.
+
 ## End-to-end guide deliverables — 2026-11-29
 
 - Added `docs/ASHAVAANI_END_TO_END_GUIDE.md` as the complete editable source guide.
