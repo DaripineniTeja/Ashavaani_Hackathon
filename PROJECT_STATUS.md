@@ -337,3 +337,11 @@ Verification output: both files were created successfully; sizes were 1,333 byte
 - Verified output: H.264, 1920x1080, 55.04 seconds, 571,489 bytes; thumbnail at `artifacts/youtube-demo/AshaVaani-YouTube-Thumbnail.jpg`.
 - Screens include public product pages, registration, login, worker dashboard, one-question flow, captured-answer review, Admin login, Admin dashboard, and worker details.
 - The slow Ollama extraction result was intentionally not fabricated; a real voice/extraction clip remains a short manual recording opportunity.
+
+## Hackathon submission package — 2026-11-29
+
+- YouTube submission video: `artifacts/youtube-demo/AshaVaani-YouTube-Submission.mp4`.
+- Video evidence: genuine local worker interaction plus verified product screens; H.264, 1920x1080, 73.76 seconds, 1,460,005 bytes, below the 3-minute requirement.
+- Pitch deck: `docs/ASHAVAANI_PITCH_DECK.pdf` with editable source `docs/ASHAVAANI_PITCH_DECK.html`; 8-page A4 PDF, 192,908 bytes.
+- GitHub submission URL: `https://github.com/DaripineniTeja/Ashavaani_Hackathon`.
+- The YouTube URL cannot be created automatically without the user's YouTube account authorization. Upload the MP4 as Unlisted/Public and paste the resulting URL into the form.

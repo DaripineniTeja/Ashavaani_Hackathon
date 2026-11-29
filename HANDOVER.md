@@ -298,3 +298,10 @@ Core vertical slice is coded end-to-end (login → text input → demo extractio
 - The Ollama extraction screen was not fabricated; the capture stopped before that slow local step completed. The video therefore shows the verified workflow screens and Admin pages only.
 - Generated screenshots/scripts/media are ignored under `artifacts/`; no credentials or TOTP values were saved.
 - Exact next step: use the MP4 as the visual YouTube demo, and if desired record a second short clip manually showing the real microphone and extraction wait state.
+
+### 2026-11-29 — Submission package: YouTube demo and pitch deck
+- Created `artifacts/youtube-demo/AshaVaani-YouTube-Submission.mp4` for the submission form. It combines a genuine Playwright-recorded local worker interaction with the verified local screens; no AI result was fabricated.
+- Video verification: H.264, 1920x1080, 73.76 seconds, 1,460,005 bytes, under the required 3 minutes.
+- Created `docs/ASHAVAANI_PITCH_DECK.html` and `docs/ASHAVAANI_PITCH_DECK.pdf`. PDF verification: title `AshaVaani Pitch Deck`, 8 pages, A4 size `595.92 x 842.88 pts`, 192,908 bytes.
+- The GitHub URL is ready for item 1. The video must be uploaded to the user's YouTube account to obtain item 2's URL; the pitch deck PDF is ready for item 3.
+- Exact next step: upload `AshaVaani-YouTube-Submission.mp4` to YouTube as Unlisted or Public, then paste the resulting youtu.be URL into the hackathon form.
