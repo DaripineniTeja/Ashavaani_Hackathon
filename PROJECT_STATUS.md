@@ -330,3 +330,10 @@ Verification output: both files were created successfully; sizes were 1,333 byte
 
 - Removed the `Manual validation` and `Backlog` cards from the PDF's release-honesty page.
 - Regenerated and verified the 10-page A4 PDF; title and dimensions remain correct, and the file is now 175,392 bytes.
+
+## YouTube demo video — 2026-11-29
+
+- Captured 11 local Chrome screens using synthetic data and generated `artifacts/youtube-demo/AshaVaani-YouTube-Demo.mp4`.
+- Verified output: H.264, 1920x1080, 55.04 seconds, 571,489 bytes; thumbnail at `artifacts/youtube-demo/AshaVaani-YouTube-Thumbnail.jpg`.
+- Screens include public product pages, registration, login, worker dashboard, one-question flow, captured-answer review, Admin login, Admin dashboard, and worker details.
+- The slow Ollama extraction result was intentionally not fabricated; a real voice/extraction clip remains a short manual recording opportunity.

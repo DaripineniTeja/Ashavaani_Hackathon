@@ -290,3 +290,11 @@ Core vertical slice is coded end-to-end (login → text input → demo extractio
 - Regenerated `docs/ASHAVAANI_END_TO_END_GUIDE.pdf` from the styled HTML source.
 - Verified: title unchanged, 10 pages, A4 size `595.92 x 842.88 pts`; PDF size reduced from 180,430 to 175,392 bytes.
 - Exact next step: use the revised PDF for the hackathon presentation.
+
+### 2026-11-29 — YouTube demo video
+- Verified local deployment health and captured 11 synthetic-data Chrome screens: public home, How it works, Privacy, registration, Admin login, Worker login, worker dashboard, guided questionnaire, captured-answer review, Admin dashboard, and Admin worker details.
+- Created a 55-second YouTube-ready slideshow video: `artifacts/youtube-demo/AshaVaani-YouTube-Demo.mp4`.
+- Video verification: H.264, 1920x1080, 55.04 seconds, 571,489 bytes. Created a thumbnail at `artifacts/youtube-demo/AshaVaani-YouTube-Thumbnail.jpg`.
+- The Ollama extraction screen was not fabricated; the capture stopped before that slow local step completed. The video therefore shows the verified workflow screens and Admin pages only.
+- Generated screenshots/scripts/media are ignored under `artifacts/`; no credentials or TOTP values were saved.
+- Exact next step: use the MP4 as the visual YouTube demo, and if desired record a second short clip manually showing the real microphone and extraction wait state.
