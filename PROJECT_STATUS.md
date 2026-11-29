@@ -287,3 +287,10 @@ Verification output: both files were created successfully; sizes were 1,333 byte
 - Push verification: local branch reports `main...origin/main` with no working-tree changes.
 - Publication safety: `.env` is ignored; only `.env.example` is tracked; no private-key/API-token patterns were found in staged files; the local MP4 artifact is ignored.
 - Next: continue QA Phase 0 from the clean GitHub-backed checkout.
+
+## Vercel deployment probe — 2026-11-29
+
+- Temporary anonymous deployment created: `https://rapid-ruby-0d17nvr.tmp.now`.
+- Vercel local build completed successfully and reported `READY`.
+- Anonymous HTTP verification returned `403 Forbidden`; the deployment is not claimed and expires in 60 minutes. `/api/health` is unavailable because the current repository has no Vercel API configuration.
+- Full live E2E requires authenticated Vercel deployment plus separately hosted Express API, PostgreSQL, Whisper STT and Ollama services. Next action is interactive `vercel login`; do not put secrets in source control.

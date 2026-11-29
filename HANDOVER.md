@@ -250,3 +250,9 @@ Core vertical slice is coded end-to-end (login → text input → demo extractio
 - Branch: `main`; initial commit: `7d6ceac` (`Initial AshaVaani hackathon implementation`).
 - Safety verification before push: `.env` is ignored, only `.env.example` is tracked, no private-key/API-token patterns were found in staged files, and the local MP4 artifact is ignored.
 - Exact next step: continue QA Phase 0 and then execute the automated/manual test plan from the clean `main` checkout.
+
+### 2026-11-29 — Vercel deployment probe
+- Created an anonymous temporary Vercel deployment to verify the current build: `https://rapid-ruby-0d17nvr.tmp.now`.
+- Local Vercel build passed (`npm run build`); Vercel reported the deployment `READY`.
+- The anonymous preview returned HTTP 403 from Vercel when checked without an authenticated claim, and `/api/health` is not available because this repository has no Vercel API configuration. This is therefore not yet a usable full end-to-end deployment; it is a temporary frontend/build probe that expires in 60 minutes.
+- The CLI is installed (`65.9.0`) but not authenticated. Exact next step: run `vercel login` interactively, then choose whether to deploy a permanent frontend preview and separately host the Express/Postgres/Whisper/Ollama services required for full end-to-end testing.
