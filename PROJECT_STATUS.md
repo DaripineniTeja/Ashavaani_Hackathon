@@ -279,3 +279,11 @@ Verification output: both files were created successfully; sizes were 1,333 byte
 - Corrected `ConfirmationEvent.summaryHash` to store a SHA-256 hash of the transcript and structured activities rather than the idempotency key.
 - Verification: `npx vitest run --pool=threads --maxWorkers=1` passed 9/9; `npm run check` passed; `npm run build` passed; Docker app rebuilt and restarted; no pending migrations; health checks passed with local-AI mode and STT `indic:["hi","te"]`.
 - Exact next step: perform the remaining authenticated browser click-through in regular Chrome, then refresh release-readiness documentation.
+
+## GitHub publication — 2026-11-29
+
+- Published the current project to the public repository `https://github.com/DaripineniTeja/Ashavaani_Hackathon.git`.
+- Branch `main`, initial commit `7d6ceac`: `Initial AshaVaani hackathon implementation`.
+- Push verification: local branch reports `main...origin/main` with no working-tree changes.
+- Publication safety: `.env` is ignored; only `.env.example` is tracked; no private-key/API-token patterns were found in staged files; the local MP4 artifact is ignored.
+- Next: continue QA Phase 0 from the clean GitHub-backed checkout.

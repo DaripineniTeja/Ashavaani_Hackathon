@@ -244,3 +244,9 @@ Core vertical slice is coded end-to-end (login → text input → demo extractio
 - Corrected confirmation audit integrity: `ConfirmationEvent.summaryHash` now stores SHA-256 of transcript plus structured activities, never the idempotency key.
 - Verified: `npx vitest run --pool=threads --maxWorkers=1` 9/9, `npm run check`, `npm run build`, Docker rebuild/restart, and host health checks: app `providerMode: local-ai`; STT `model: small`, `indic: [hi, te]`.
 - Exact next step: in regular Chrome, complete authenticated click-through for voice in English/Hindi/Telugu, resume review, suspend/restore, visit cancellation, offline draft restore/sync, language persistence, CSV download, and deletion request. Then refresh `docs/RELEASE_READINESS.md` and `docs/KNOWN_LIMITATIONS.md`.
+
+### 2026-11-29 — Published to GitHub
+- Initialized Git and published the current AshaVaani project to the user's public repository: `https://github.com/DaripineniTeja/Ashavaani_Hackathon.git`.
+- Branch: `main`; initial commit: `7d6ceac` (`Initial AshaVaani hackathon implementation`).
+- Safety verification before push: `.env` is ignored, only `.env.example` is tracked, no private-key/API-token patterns were found in staged files, and the local MP4 artifact is ignored.
+- Exact next step: continue QA Phase 0 and then execute the automated/manual test plan from the clean `main` checkout.
