@@ -263,3 +263,9 @@ Core vertical slice is coded end-to-end (login → text input → demo extractio
 - A direct static deployment of the already-built `dist/client` output is live at `https://client-iota-five-24.vercel.app`; Vercel CLI verification returned the AshaVaani HTML successfully.
 - This is frontend-only: `/api/*` is not deployed, so login, visits, AI extraction, STT and database flows still use the Docker deployment until the Express/Postgres/Whisper/Ollama services are hosted separately.
 - Exact next step: host the API and dependencies, then configure the frontend API origin and run live E2E against a protected Preview environment. Do not delete the extra Vercel project without user approval.
+
+### 2026-11-29 — Requested Vercel URL alias
+- Renamed the Vercel project to `ashavaani-wisprhackathon` and assigned `https://ashavaani-wisprhackathon.vercel.app` to the verified frontend deployment.
+- Vercel CLI verification returned the AshaVaani homepage HTML. Deployment Protection is enabled, so the account must be signed in to view it; `/api/*` remains unavailable because this is frontend-only.
+- Vercel added `.env*` to `.gitignore`; no environment values were committed.
+- Exact next step: host the API and dependencies separately before attempting full live E2E.

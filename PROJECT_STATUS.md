@@ -302,3 +302,10 @@ Verification output: both files were created successfully; sizes were 1,333 byte
 - This deployment is frontend-only. `/api/*` routes, PostgreSQL, Whisper STT and Ollama are not hosted by it, so it is not yet a full live E2E environment.
 - The original `ashavaani-hackathon` Vercel project remains present; its first deployment had a 404 due to the output-directory mismatch. An extra `client` project was created by the direct static deployment; do not remove it without explicit approval.
 - Next: host the API and dependencies separately, configure the API origin, then run live Preview E2E testing.
+
+## Requested Vercel URL — 2026-11-29
+
+- Vercel project renamed to `ashavaani-wisprhackathon`.
+- Requested URL assigned and verified: [https://ashavaani-wisprhackathon.vercel.app](https://ashavaani-wisprhackathon.vercel.app).
+- Vercel CLI returned the AshaVaani homepage HTML through the protected deployment. Deployment Protection requires the user's Vercel session; this remains a frontend-only deployment without `/api/*`.
+- `.env*` was added to `.gitignore` by Vercel setup; no environment values were committed.
