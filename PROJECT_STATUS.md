@@ -294,3 +294,11 @@ Verification output: both files were created successfully; sizes were 1,333 byte
 - Vercel local build completed successfully and reported `READY`.
 - Anonymous HTTP verification returned `403 Forbidden`; the deployment is not claimed and expires in 60 minutes. `/api/health` is unavailable because the current repository has no Vercel API configuration.
 - Full live E2E requires authenticated Vercel deployment plus separately hosted Express API, PostgreSQL, Whisper STT and Ollama services. Next action is interactive `vercel login`; do not put secrets in source control.
+
+## Authenticated Vercel frontend deployment — 2026-11-29
+
+- Added `vercel.json` with `outputDirectory: dist/client` for the current Vite build layout.
+- Authenticated Vercel frontend deployment verified at [https://client-iota-five-24.vercel.app](https://client-iota-five-24.vercel.app); `vercel curl` returned the AshaVaani HTML successfully.
+- This deployment is frontend-only. `/api/*` routes, PostgreSQL, Whisper STT and Ollama are not hosted by it, so it is not yet a full live E2E environment.
+- The original `ashavaani-hackathon` Vercel project remains present; its first deployment had a 404 due to the output-directory mismatch. An extra `client` project was created by the direct static deployment; do not remove it without explicit approval.
+- Next: host the API and dependencies separately, configure the API origin, then run live Preview E2E testing.

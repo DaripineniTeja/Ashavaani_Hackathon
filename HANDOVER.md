@@ -256,3 +256,10 @@ Core vertical slice is coded end-to-end (login → text input → demo extractio
 - Local Vercel build passed (`npm run build`); Vercel reported the deployment `READY`.
 - The anonymous preview returned HTTP 403 from Vercel when checked without an authenticated claim, and `/api/health` is not available because this repository has no Vercel API configuration. This is therefore not yet a usable full end-to-end deployment; it is a temporary frontend/build probe that expires in 60 minutes.
 - The CLI is installed (`65.9.0`) but not authenticated. Exact next step: run `vercel login` interactively, then choose whether to deploy a permanent frontend preview and separately host the Express/Postgres/Whisper/Ollama services required for full end-to-end testing.
+
+### 2026-11-29 — Authenticated Vercel frontend deployment
+- Vercel login succeeded for the user's account.
+- Added `vercel.json` with `outputDirectory: dist/client` because the app's Vite build emits `dist/client`.
+- A direct static deployment of the already-built `dist/client` output is live at `https://client-iota-five-24.vercel.app`; Vercel CLI verification returned the AshaVaani HTML successfully.
+- This is frontend-only: `/api/*` is not deployed, so login, visits, AI extraction, STT and database flows still use the Docker deployment until the Express/Postgres/Whisper/Ollama services are hosted separately.
+- Exact next step: host the API and dependencies, then configure the frontend API origin and run live E2E against a protected Preview environment. Do not delete the extra Vercel project without user approval.
