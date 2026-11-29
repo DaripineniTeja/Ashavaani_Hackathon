@@ -325,3 +325,8 @@ Verification output: both files were created successfully; sizes were 1,333 byte
 - Added `docs/ASHAVAANI_END_TO_END_GUIDE.pdf` as the final 10-page A4 PDF.
 - PDF verification: rendered successfully with installed Chrome; title and A4 dimensions verified with `pdfinfo`; cover visually inspected. The guide includes the GitHub repository, Vercel frontend URL, local URLs, architecture, every implemented feature, security controls, test evidence, limitations, release decision, and winning demo script.
 - Public-safety choice: no password or TOTP secret is printed in the guide; synthetic credentials are obtained from the local seed command.
+
+## PDF presentation cleanup — 2026-11-29
+
+- Removed the `Manual validation` and `Backlog` cards from the PDF's release-honesty page.
+- Regenerated and verified the 10-page A4 PDF; title and dimensions remain correct, and the file is now 175,392 bytes.

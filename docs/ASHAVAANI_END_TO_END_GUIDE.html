@@ -125,8 +125,7 @@ docker compose exec -T app npm run db:seed</div>
 <section class="section">
 <div class="eyebrow">08 / Release honesty</div><h2>What remains before a public live demo</h2>
 <div class="priority"><b>Highest priority:</b> Host the Express API, PostgreSQL, Whisper STT, and Ollama/approved AI service. The Vercel URL currently serves only the frontend.</div>
-<div class="grid"><div class="card"><h3>Manual validation</h3><ul><li>Real Chrome microphone test</li><li>English, Hindi, Telugu voice test</li><li>Audible read-back</li><li>Resume Review click-through</li><li>Offline browser flow</li><li>Admin controls</li></ul></div>
-<div class="card"><h3>Backlog</h3><ul><li>Full UI localization</li><li>Supervisor UI</li><li>Password reset delivery</li><li>PDF visit reports</li><li>Workflow-specific forms</li><li>Full authenticated regression suite</li></ul></div>
+<div class="grid">
 <div class="card"><h3>Risks</h3><ul><li>Ollama takes 70–110 seconds on CPU</li><li>Telugu-script extraction is weaker</li><li>Load/stress/soak tests not certified</li><li>Hosted AI latency unknown</li></ul></div>
 <div class="card"><h3>Decision</h3><p class="risk">NO-GO for production.</p><p class="check">GO for a synthetic local hackathon demonstration with limitations disclosed.</p></div></div>
 </section>

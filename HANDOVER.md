@@ -284,3 +284,9 @@ Core vertical slice is coded end-to-end (login → text input → demo extractio
 - PDF verification: rendered successfully with installed Chrome; title `AshaVaani | End-to-End Hackathon Guide`; 10 pages; A4 size `595.92 x 842.88 pts`; cover visually inspected.
 - The guide intentionally does not print passwords or TOTP secrets. It instructs the presenter to run the local seed command for synthetic credentials.
 - Exact next step: use the PDF as the hackathon presentation/runbook, then continue hosting the API/dependencies and QA manual browser validation.
+
+### 2026-11-29 — PDF presentation cleanup
+- Removed the `Manual validation` and `Backlog` visual cards from the PDF release-honesty page at the user's request.
+- Regenerated `docs/ASHAVAANI_END_TO_END_GUIDE.pdf` from the styled HTML source.
+- Verified: title unchanged, 10 pages, A4 size `595.92 x 842.88 pts`; PDF size reduced from 180,430 to 175,392 bytes.
+- Exact next step: use the revised PDF for the hackathon presentation.
