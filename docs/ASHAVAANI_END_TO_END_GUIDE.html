@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AshaVaani | End-to-End Hackathon Guide</title>
+<style>
+@page{size:A4;margin:16mm 15mm 18mm}
+:root{--green:#075f4d;--dark:#073b35;--mint:#e8f4ef;--orange:#ef7d32;--ink:#16322d;--muted:#5f7771;--line:#cbded7}
+*{box-sizing:border-box}body{margin:0;background:#f3f8f5;color:var(--ink);font:10.2pt/1.48 Arial,Helvetica,sans-serif}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;color:var(--dark);margin:0 0 8px}h1{font-size:34pt;line-height:1.03}h2{font-size:21pt;margin-top:7px}h3{font-size:13pt;margin-top:14px}
+p{margin:5px 0 9px}ul,ol{margin:5px 0 10px;padding-left:20px}li{margin:2px 0}a{color:var(--green);text-decoration:none}code{background:#eef3f0;border-radius:4px;padding:1px 4px;font-family:Consolas,monospace;font-size:90%}
+.cover{min-height:245mm;background:linear-gradient(145deg,#f7fbf8 0%,#e4f1eb 62%,#cce5db 100%);border:1px solid var(--line);border-radius:22px;padding:27mm 18mm 20mm;position:relative;overflow:hidden}
+.cover:after{content:'अ';position:absolute;right:15mm;bottom:5mm;color:rgba(7,95,77,.12);font:180pt Georgia}
+.brand{letter-spacing:3px;color:var(--green);font-weight:700;font-size:13pt}.kicker{color:var(--orange);font-weight:700;letter-spacing:1.5px;margin:28mm 0 10px}
+.subtitle{font:17pt Georgia;color:var(--green);max-width:130mm;margin:14px 0 22px}.badge{display:inline-block;background:var(--green);color:white;padding:7px 12px;border-radius:20px;font-size:9pt;font-weight:700}
+.cover-meta{position:absolute;bottom:20mm;color:var(--muted);font-size:9pt}.section{page-break-before:always;padding-top:2mm}.section:first-of-type{page-break-before:auto}
+.eyebrow{color:var(--orange);font-weight:700;letter-spacing:1.3px;text-transform:uppercase;font-size:8.5pt}.lead{font-size:12pt;color:#345b52}
+.card{background:white;border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:9px 0;break-inside:avoid}.card.green{background:var(--mint);border-color:#b9d8ca}.card.orange{background:#fff3e9;border-color:#f2c7a8}
+.priority{border-left:5px solid var(--orange);background:#fff3e9;padding:10px 13px;border-radius:8px;margin:8px 0;break-inside:avoid}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{font-size:19pt;font-weight:700;color:var(--green)}
+table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:8.8pt;break-inside:avoid}th{background:var(--green);color:white;text-align:left}th,td{padding:6px 7px;border:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#f6faf8}
+.flow{display:flex;gap:5px;align-items:stretch;margin:12px 0}.flow div{flex:1;background:var(--green);color:#fff;padding:9px 6px;text-align:center;border-radius:8px;font-size:8.2pt}.flow span{display:block;color:#ffd3ad;font-size:14pt;font-weight:700}
+.codeblock{background:#092e2a;color:#eaf8f1;border-radius:8px;padding:12px;font:8.5pt/1.45 Consolas,monospace;white-space:pre-wrap;break-inside:avoid}.check{color:var(--green);font-weight:700}.risk{color:#a44218;font-weight:700}
+.footer{border-top:1px solid var(--line);margin-top:14px;padding-top:6px;font-size:8pt;color:var(--muted)}.two-col{columns:2;column-gap:22px}.two-col>*{break-inside:avoid}
+@media print{body{background:white}.cover{min-height:250mm}.section{page-break-before:always}}
+</style>
+</head>
+<body>
+<section class="cover">
+<div class="brand">ASHA VAANI</div>
+<div class="kicker">WISPR HACKATHON / END-TO-END GUIDE</div>
+<h1>Your voice.<br><span style="color:var(--green)">Clearer records.</span><br>More time for care.</h1>
+<p class="subtitle">A multilingual, privacy-aware, voice-first visit-documentation prototype for ASHA workers.</p>
+<span class="badge">SYNTHETIC DATA ONLY · HUMAN-IN-THE-LOOP · NEVER DIAGNOSES</span>
+<div class="cover-meta">Prepared 29 November 2026<br>Architecture, implementation, evidence, deployment and demo runbook</div>
+</section>
+
+<section class="section">
+<div class="eyebrow">01 / The story</div><h2>What is AshaVaani?</h2>
+<p class="lead">AshaVaani turns a household conversation into a structured, reviewable visit record through speech or typing.</p>
+<div class="card green"><h3>The core promise</h3><p>Ask respectfully. Capture locally. Extract conservatively. Read back. Correct. Confirm. Audit.</p></div>
+<div class="grid">
+<div class="card"><div class="stat">3</div><p>English, Hindi and Telugu speech routing.</p></div>
+<div class="card"><div class="stat">0</div><p>Raw audio retained by the application.</p></div>
+<div class="card"><div class="stat">1</div><p>Human confirmation gate before every saved visit.</p></div>
+<div class="card"><div class="stat">100%</div><p>Synthetic-data framing for this prototype.</p></div>
+</div>
+<div class="priority"><b>Top priority:</b> Reduce documentation burden without replacing worker judgment, clinical supervision, or consent.</div>
+</section>
+
+<section class="section">
+<div class="eyebrow">02 / Product journey</div><h2>From first visit to verified record</h2>
+<div class="flow"><div><span>1</span>Register</div><div><span>2</span>Verify</div><div><span>3</span>Admin review</div><div><span>4</span>MFA</div><div><span>5</span>Ask</div><div><span>6</span>Review & save</div></div>
+<h3>Worker journey</h3><ol><li>Register with a PDF resume and preferred language.</li><li>Open the local demo email-verification link.</li><li>Wait for administrator approval.</li><li>Set up Authenticator MFA.</li><li>Answer one guided question at a time by speech or typing.</li><li>Review captured answers and local AI extraction.</li><li>Listen to read-back, correct details, explicitly confirm, and save.</li></ol>
+<h3>Admin journey</h3><ol><li>Sign in with password and TOTP.</li><li>Inspect pending requests, email status, resume and advisory score.</li><li>Approve/reject and notify the worker.</li><li>Suspend/restore worker access.</li><li>Inspect structured visits and cancel without deleting audit history.</li></ol>
+</section>
+
+<section class="section">
+<div class="eyebrow">03 / Architecture</div><h2>How the system works</h2>
+<div class="codeblock">Worker browser
+  React 19 + Vite + React Router
+      | microphone / questions / review / confirmation
+      v
+Express 5 API trust boundary
+  authentication | Zod | roles | rate limits
+      | local AI extraction | transaction | audit
+      v
+PostgreSQL 17 via Prisma 6.12
+
+Docker Compose: app :4000 | db | stt :8001
+Local demo host: Ollama qwen2.5:3b :11434</div>
+<table><tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+<tr><td>Frontend</td><td>React 19, Vite 7, CSS</td><td>Worker and admin UI</td></tr>
+<tr><td>API</td><td>Express 5, TypeScript</td><td>Server trust boundary</td></tr>
+<tr><td>Database</td><td>PostgreSQL 17, Prisma 6.12</td><td>Users, visits, activities, audits</td></tr>
+<tr><td>Speech</td><td>faster-whisper, CPU int8</td><td>Local transcription</td></tr>
+<tr><td>AI</td><td>Ollama qwen2.5:3b</td><td>Extraction and resume review</td></tr>
+<tr><td>Offline</td><td>IndexedDB, PBKDF2, AES-GCM</td><td>Encrypted drafts</td></tr>
+</table>
+</section>
+
+<section class="section">
+<div class="eyebrow">04 / Feature inventory</div><h2>Implemented capabilities</h2>
+<div class="two-col">
+<div class="card"><h3>Worker access</h3><ul><li>Registration and duplicate-email protection</li><li>PDF-only resume, 200 KB limit</li><li>Password eye animation</li><li>Email verification and resend link</li><li>Pending/rejected/suspended states</li><li>Worker MFA and notifications</li></ul></div>
+<div class="card"><h3>Voice documentation</h3><ul><li>Microphone picker and meter</li><li>Noise filtering and gain boost</li><li>Quiet-input warning</li><li>Local Whisper STT</li><li>English/Hindi/Telugu routing</li><li>Typed fallback</li><li>One-question questionnaire</li></ul></div>
+<div class="card"><h3>Review and safety</h3><ul><li>Ollama structured extraction</li><li>Source words shown</li><li>Category/quantity/date editing</li><li>Clarification message</li><li>Automatic read-back</li><li>Explicit confirmation gate</li><li>Idempotent transaction</li></ul></div>
+<div class="card"><h3>Admin and offline</h3><ul><li>Worker details and verification status</li><li>Advisory resume review</li><li>Suspend/restore access</li><li>Visit details/cancellation</li><li>Encrypted progress drafts</li><li>CSV export and deletion request</li></ul></div>
+</div>
+</section>
+
+<section class="section">
+<div class="eyebrow">05 / Trust and safety</div><h2>Security is part of the product</h2>
+<div class="grid">
+<div class="card green"><h3>Identity</h3><p>Argon2id passwords, hashed sessions, HttpOnly SameSite cookie, TOTP MFA and rate limits.</p></div>
+<div class="card green"><h3>Authorization</h3><p>Server-side roles, worker-scoped queries, admin-only controls and safe auth/me fields.</p></div>
+<div class="card green"><h3>Minimization</h3><p>Raw audio is not stored. Audit metadata excludes transcripts and health narratives.</p></div>
+<div class="card green"><h3>AI boundaries</h3><p>AI review is advisory only: no diagnosis, prescription, protected-trait inference or auto-rejection.</p></div>
+</div>
+<div class="priority"><b>Judge statement:</b> AshaVaani documents what was said. It does not make a clinical decision.</div>
+</section>
+
+<section class="section">
+<div class="eyebrow">06 / API and runbook</div><h2>How to run the project</h2>
+<table><tr><th>Area</th><th>Important endpoints</th></tr>
+<tr><td>Auth/profile</td><td>register, verify-email, login, logout, MFA setup/confirm, profile language</td></tr>
+<tr><td>Worker</td><td>voice transcribe/extract, dashboard, visits/confirm, notifications, CSV, deletion request</td></tr>
+<tr><td>Admin</td><td>summary, registrations, workers, resume, score, visits, worker status, cancellation</td></tr>
+</table>
+<div class="codeblock">cd "C:\Users\DARIPINENI TEJA\Projects\Wispr_Hackathon"
+docker compose up --build -d
+docker compose exec -T app npm run db:migrate
+docker compose exec -T app npm run db:seed</div>
+<div class="grid"><div class="card"><h3>Local URLs</h3><p>App: http://localhost:4000<br>Admin: http://localhost:4000/admin<br>Worker: http://localhost:4000/login<br>Health: http://localhost:4000/api/health<br>STT: http://localhost:8001/health</p></div>
+<div class="card"><h3>Published URLs</h3><p><a href="https://github.com/DaripineniTeja/Ashavaani_Hackathon">GitHub repository</a><br><a href="https://ashavaani-wisprhackathon.vercel.app">Vercel frontend</a><br>Vercel currently serves frontend only.</p></div></div>
+<div class="card orange"><h3>Credentials</h3><p>Demo accounts are synthetic. Run npm run db:seed locally to print credentials and TOTP. Never put passwords or secrets in GitHub or public documents.</p></div>
+</section>
+
+<section class="section">
+<div class="eyebrow">07 / Evidence</div><h2>What has been verified</h2>
+<ul><li class="check">TypeScript typecheck passed.</li><li class="check">Production Vite build passed.</li><li class="check">Vitest passed 9/9 unit tests.</li><li class="check">Docker app rebuilt and restarted.</li><li class="check">App health reported local-AI mode.</li><li class="check">STT health listed Hindi and Telugu.</li><li class="check">Docker-to-Ollama request returned HTTP 200.</li><li class="check">Unauthenticated admin access returned HTTP 401.</li><li class="check">Synthetic resumes were created and parsed by the app extractor.</li><li class="check">GitHub push completed with secrets excluded.</li><li class="check">Vercel returned the AshaVaani HTML through authenticated CLI verification.</li></ul>
+<p>Resume fixtures: tests/fixtures/resumes/asha-matching-resume.pdf and tests/fixtures/resumes/unrelated-resume.pdf</p>
+</section>
+
+<section class="section">
+<div class="eyebrow">08 / Release honesty</div><h2>What remains before a public live demo</h2>
+<div class="priority"><b>Highest priority:</b> Host the Express API, PostgreSQL, Whisper STT, and Ollama/approved AI service. The Vercel URL currently serves only the frontend.</div>
+<div class="grid"><div class="card"><h3>Manual validation</h3><ul><li>Real Chrome microphone test</li><li>English, Hindi, Telugu voice test</li><li>Audible read-back</li><li>Resume Review click-through</li><li>Offline browser flow</li><li>Admin controls</li></ul></div>
+<div class="card"><h3>Backlog</h3><ul><li>Full UI localization</li><li>Supervisor UI</li><li>Password reset delivery</li><li>PDF visit reports</li><li>Workflow-specific forms</li><li>Full authenticated regression suite</li></ul></div>
+<div class="card"><h3>Risks</h3><ul><li>Ollama takes 70–110 seconds on CPU</li><li>Telugu-script extraction is weaker</li><li>Load/stress/soak tests not certified</li><li>Hosted AI latency unknown</li></ul></div>
+<div class="card"><h3>Decision</h3><p class="risk">NO-GO for production.</p><p class="check">GO for a synthetic local hackathon demonstration with limitations disclosed.</p></div></div>
+</section>
+
+<section class="section">
+<div class="eyebrow">09 / Winning demo</div><h2>Judge-ready story</h2>
+<ol><li>Show local-AI health status.</li><li>Register a synthetic worker with a matching resume.</li><li>Verify email and approve through Admin MFA.</li><li>Show resume review, email status, and no password exposure.</li><li>Enable worker Authenticator MFA.</li><li>Start a visit and demonstrate one-question capture.</li><li>Use English first, then show Hindi/Telugu routing.</li><li>Show extraction, source text, corrections, read-back, and confirmation.</li><li>Show dashboard persistence and Admin visit details.</li><li>Close with: <b>AshaVaani documents what was said; it does not diagnose or prescribe.</b></li></ol>
+<div class="card green"><h3>Positioning</h3><p>A privacy-aware documentation assistant for frontline health workers. Its differentiator is the human-in-the-loop chain: ask respectfully, capture locally, extract conservatively, read back, correct, explicitly confirm, and audit.</p></div>
+<div class="footer">AshaVaani · Synthetic-data prototype · Not medical advice · Not a government record system</div>
+</section>
+</body>
+</html>

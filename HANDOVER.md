@@ -269,3 +269,10 @@ Core vertical slice is coded end-to-end (login → text input → demo extractio
 - Vercel CLI verification returned the AshaVaani homepage HTML. Deployment Protection is enabled, so the account must be signed in to view it; `/api/*` remains unavailable because this is frontend-only.
 - Vercel added `.env*` to `.gitignore`; no environment values were committed.
 - Exact next step: host the API and dependencies separately before attempting full live E2E.
+
+### 2026-11-29 — Professional end-to-end guide and PDF
+- Created the detailed source guide `docs/ASHAVAANI_END_TO_END_GUIDE.md` covering the product story, complete feature inventory, architecture, worker/admin journeys, API surface, security, local runbook, GitHub/Vercel URLs, verification evidence, limitations, release decision, and judge-ready demo script.
+- Created the professionally themed HTML/PDF guide: `docs/ASHAVAANI_END_TO_END_GUIDE.html` and `docs/ASHAVAANI_END_TO_END_GUIDE.pdf`.
+- PDF verification: rendered successfully with installed Chrome; title `AshaVaani | End-to-End Hackathon Guide`; 10 pages; A4 size `595.92 x 842.88 pts`; cover visually inspected.
+- The guide intentionally does not print passwords or TOTP secrets. It instructs the presenter to run the local seed command for synthetic credentials.
+- Exact next step: use the PDF as the hackathon presentation/runbook, then continue hosting the API/dependencies and QA manual browser validation.

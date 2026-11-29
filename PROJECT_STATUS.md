@@ -309,3 +309,11 @@ Verification output: both files were created successfully; sizes were 1,333 byte
 - Requested URL assigned and verified: [https://ashavaani-wisprhackathon.vercel.app](https://ashavaani-wisprhackathon.vercel.app).
 - Vercel CLI returned the AshaVaani homepage HTML through the protected deployment. Deployment Protection requires the user's Vercel session; this remains a frontend-only deployment without `/api/*`.
 - `.env*` was added to `.gitignore` by Vercel setup; no environment values were committed.
+
+## End-to-end guide deliverables — 2026-11-29
+
+- Added `docs/ASHAVAANI_END_TO_END_GUIDE.md` as the complete editable source guide.
+- Added `docs/ASHAVAANI_END_TO_END_GUIDE.html` as the themed printable layout.
+- Added `docs/ASHAVAANI_END_TO_END_GUIDE.pdf` as the final 10-page A4 PDF.
+- PDF verification: rendered successfully with installed Chrome; title and A4 dimensions verified with `pdfinfo`; cover visually inspected. The guide includes the GitHub repository, Vercel frontend URL, local URLs, architecture, every implemented feature, security controls, test evidence, limitations, release decision, and winning demo script.
+- Public-safety choice: no password or TOTP secret is printed in the guide; synthetic credentials are obtained from the local seed command.
