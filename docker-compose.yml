@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ashavaani
+      POSTGRES_PASSWORD: local-demo-only
+      POSTGRES_DB: ashavaani
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ashavaani"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  app:
+    build: .
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://ashavaani:local-demo-only@db:5432/ashavaani?schema=public
+      SESSION_SECRET: docker-demo-change-before-any-shared-deployment-12345
+      APP_ORIGIN: http://localhost:4000
+      PROVIDER_MODE: demo
+      STT_URL: http://stt:8000
+      # Read from the project .env file (never commit it). Empty = keyword demo extractor.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # Free local AI extraction via Ollama running on the host (ollama pull qwen2.5:3b).
+      OLLAMA_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: qwen2.5:3b
+    ports:
+      - "4000:4000"
+    depends_on:
+      db:
+        condition: service_healthy
+      stt:
+        condition: service_healthy
+  stt:
+    # Local Whisper speech-to-text. Audio never leaves this machine.
+    build:
+      context: ./stt
+      args:
+        WHISPER_MODEL: small
+        # Hindi/Telugu fine-tunes: small fits 8 GB RAM; medium is more accurate but needs ~6 GB to convert.
+        INDIC_SIZE: small
+    # Published on loopback only, for `npm run dev` (set STT_URL=http://localhost:8001 in .env).
+    ports:
+      - "127.0.0.1:8001:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+volumes:
+  postgres_data:

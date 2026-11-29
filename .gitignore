@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+playwright-report/
+test-results/
+coverage/
+*.log
+*.tsbuildinfo
+*.mp4
+.DS_Store
+prisma/dev.db

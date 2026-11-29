@@ -1,0 +1,4 @@
+ALTER TABLE "User" ADD COLUMN "resumeScore" INTEGER;
+ALTER TABLE "User" ADD COLUMN "resumeRating" TEXT;
+ALTER TABLE "User" ADD COLUMN "resumeReview" TEXT;
+ALTER TABLE "User" ADD COLUMN "resumeReviewedAt" TIMESTAMP(3);

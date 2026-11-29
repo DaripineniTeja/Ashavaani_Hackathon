@@ -1,0 +1,331 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  WORKER
+  SUPERVISOR
+  ADMIN
+}
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  DELETED
+}
+
+enum VisitStatus {
+  DRAFT
+  AWAITING_CONFIRMATION
+  CONFIRMED
+  CANCELLED
+}
+
+enum TaskStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+}
+
+enum SyncStatus {
+  PENDING
+  APPLIED
+  CONFLICT
+  FAILED
+}
+
+model User {
+  id String @id @default(cuid())
+  email String @unique
+  name String
+  passwordHash String
+  role Role @default(WORKER)
+  status UserStatus @default(PENDING)
+  preferredLanguage String @default("en-IN")
+  emailVerified Boolean @default(false)
+  emailVerificationTokenHash String? @unique
+  emailVerificationExpiresAt DateTime?
+  reapplyAfter DateTime?
+  resumeFileName String?
+  resumeFileType String?
+  resumeFileSize Int?
+  resumePdfBase64 String?
+  resumeUploadedAt DateTime?
+  resumeScore Int?
+  resumeRating String?
+  resumeReview String?
+  resumeReviewedAt DateTime?
+  totpSecretEncrypted String?
+  mfaEnabled Boolean @default(false)
+  failedLoginCount Int @default(0)
+  lockedUntil DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  sessions Session[]
+  ownedHouseholds Household[] @relation("WorkerHouseholds")
+  visits Visit[] @relation("WorkerVisits")
+  voiceSessions VoiceSession[]
+  auditEvents AuditEvent[] @relation("ActorEvents")
+  assignedWorkers WorkerAssignment[] @relation("SupervisorAssignments")
+  workerAssignments WorkerAssignment[] @relation("WorkerAssignments")
+  exportRequests ExportRequest[]
+  deletionRequests AccountDeletionRequest[]
+  notifications Notification[]
+}
+
+model Session {
+  id String @id @default(cuid())
+  tokenHash String @unique
+  userId String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, expiresAt])
+}
+
+model PasswordResetToken {
+  id String @id @default(cuid())
+  tokenHash String @unique
+  userId String
+  expiresAt DateTime
+  usedAt DateTime?
+  createdAt DateTime @default(now())
+}
+
+model WorkerAssignment {
+  id String @id @default(cuid())
+  supervisorId String
+  workerId String
+  createdAt DateTime @default(now())
+  supervisor User @relation("SupervisorAssignments", fields: [supervisorId], references: [id])
+  worker User @relation("WorkerAssignments", fields: [workerId], references: [id])
+  @@unique([supervisorId, workerId])
+}
+
+model HealthFacility {
+  id String @id @default(cuid())
+  name String
+  type String
+  district String?
+  createdAt DateTime @default(now())
+  households Household[]
+  referrals Referral[]
+}
+
+model Household {
+  id String @id @default(cuid())
+  code String @unique
+  displayName String
+  village String
+  workerId String
+  facilityId String?
+  version Int @default(1)
+  archivedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  worker User @relation("WorkerHouseholds", fields: [workerId], references: [id])
+  facility HealthFacility? @relation(fields: [facilityId], references: [id])
+  beneficiaries Beneficiary[]
+  visits Visit[]
+  @@index([workerId, village])
+}
+
+model Beneficiary {
+  id String @id @default(cuid())
+  householdId String
+  displayName String
+  yearOfBirth Int?
+  gender String?
+  version Int @default(1)
+  archivedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  household Household @relation(fields: [householdId], references: [id])
+  activities VisitActivity[]
+  referrals Referral[]
+  tasks FollowUpTask[]
+  @@index([householdId])
+}
+
+model Visit {
+  id String @id @default(cuid())
+  workerId String
+  householdId String?
+  visitDate DateTime
+  status VisitStatus @default(DRAFT)
+  language String
+  summary String?
+  version Int @default(1)
+  idempotencyKey String @unique
+  confirmedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  worker User @relation("WorkerVisits", fields: [workerId], references: [id])
+  household Household? @relation(fields: [householdId], references: [id])
+  activities VisitActivity[]
+  referrals Referral[]
+  confirmationEvents ConfirmationEvent[]
+  @@index([workerId, visitDate])
+}
+
+model VisitActivity {
+  id String @id @default(cuid())
+  visitId String
+  beneficiaryId String?
+  category String
+  quantity Int @default(1)
+  details Json
+  createdAt DateTime @default(now())
+  visit Visit @relation(fields: [visitId], references: [id], onDelete: Cascade)
+  beneficiary Beneficiary? @relation(fields: [beneficiaryId], references: [id])
+  @@index([visitId, category])
+}
+
+model Referral {
+  id String @id @default(cuid())
+  visitId String
+  beneficiaryId String?
+  facilityId String?
+  reasonCategory String?
+  destinationName String
+  outcome String?
+  createdAt DateTime @default(now())
+  visit Visit @relation(fields: [visitId], references: [id])
+  beneficiary Beneficiary? @relation(fields: [beneficiaryId], references: [id])
+  facility HealthFacility? @relation(fields: [facilityId], references: [id])
+}
+
+model FollowUpTask {
+  id String @id @default(cuid())
+  beneficiaryId String?
+  assignedWorkerId String
+  title String
+  dueDate DateTime
+  status TaskStatus @default(PENDING)
+  createdAt DateTime @default(now())
+  beneficiary Beneficiary? @relation(fields: [beneficiaryId], references: [id])
+  @@index([assignedWorkerId, status, dueDate])
+}
+
+model VoiceSession {
+  id String @id @default(cuid())
+  userId String
+  language String
+  providerMode String
+  state String
+  startedAt DateTime @default(now())
+  endedAt DateTime?
+  user User @relation(fields: [userId], references: [id])
+  transcriptions TranscriptionRecord[]
+  drafts StructuredExtractionDraft[]
+}
+
+model TranscriptionRecord {
+  id String @id @default(cuid())
+  voiceSessionId String
+  text String
+  confidence Float?
+  createdAt DateTime @default(now())
+  voiceSession VoiceSession @relation(fields: [voiceSessionId], references: [id], onDelete: Cascade)
+}
+
+model StructuredExtractionDraft {
+  id String @id @default(cuid())
+  voiceSessionId String
+  payload Json
+  schemaVersion Int @default(1)
+  status String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  voiceSession VoiceSession @relation(fields: [voiceSessionId], references: [id], onDelete: Cascade)
+}
+
+model ConfirmationEvent {
+  id String @id @default(cuid())
+  visitId String
+  confirmedById String
+  summaryHash String
+  createdAt DateTime @default(now())
+  visit Visit @relation(fields: [visitId], references: [id])
+}
+
+model OfflineSyncOperation {
+  id String @id @default(cuid())
+  idempotencyKey String @unique
+  userId String
+  entityType String
+  entityId String?
+  baseVersion Int?
+  status SyncStatus @default(PENDING)
+  createdAt DateTime @default(now())
+  appliedAt DateTime?
+}
+
+model AuditEvent {
+  id String @id @default(cuid())
+  actorId String?
+  action String
+  resourceType String
+  resourceIdHash String?
+  metadata Json?
+  createdAt DateTime @default(now())
+  actor User? @relation("ActorEvents", fields: [actorId], references: [id])
+  @@index([createdAt, action])
+}
+
+model ConsentNotice {
+  id String @id @default(cuid())
+  version String @unique
+  title String
+  body String
+  effectiveAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model ExportRequest {
+  id String @id @default(cuid())
+  requestedById String
+  format String
+  scope String
+  status String
+  createdAt DateTime @default(now())
+  requestedBy User @relation(fields: [requestedById], references: [id])
+}
+
+model AccountDeletionRequest {
+  id String @id @default(cuid())
+  userId String
+  status String
+  createdAt DateTime @default(now())
+  resolvedAt DateTime?
+  user User @relation(fields: [userId], references: [id])
+}
+
+model ProviderStatus {
+  id String @id @default(cuid())
+  providerType String @unique
+  configured Boolean @default(false)
+  lastCheckedAt DateTime?
+  status String
+  message String?
+  updatedAt DateTime @updatedAt
+}
+
+model Notification {
+  id String @id @default(cuid())
+  userId String
+  type String
+  title String
+  body String
+  readAt DateTime?
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, readAt, createdAt])
+}

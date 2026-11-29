@@ -1,0 +1,5 @@
+ALTER TABLE "User" ADD COLUMN "resumeFileName" TEXT;
+ALTER TABLE "User" ADD COLUMN "resumeFileType" TEXT;
+ALTER TABLE "User" ADD COLUMN "resumeFileSize" INTEGER;
+ALTER TABLE "User" ADD COLUMN "resumePdfBase64" TEXT;
+ALTER TABLE "User" ADD COLUMN "resumeUploadedAt" TIMESTAMP(3);
